@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101d2d">
+  <meta name="description" content="BridgeCare digital bridge inspection record management dashboard.">
+  <title>BridgeCare | Inspection Management</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#dashboard" aria-label="BridgeCare home"><span class="brand-icon">🌉</span><span>BridgeCare<small>INSPECTION MANAGEMENT</small></span></a>
+      <p class="nav-label">WORKSPACE</p>
+      <nav class="navigation" aria-label="Main navigation">
+        <a class="nav-link active" href="#dashboard"><span>▦</span> Dashboard</a>
+        <a class="nav-link" href="#records"><span>▤</span> Inspections</a>
+        <a class="nav-link" href="#follow-up"><span>◷</span> Follow-up</a>
+        <a class="nav-link" href="#reports"><span>▥</span> Reports</a>
+      </nav>
+      <div class="sidebar-bottom"><div class="side-status"><span class="online-dot"></span><span><b>System online</b><small>Records sync with the server</small></span></div><p>BRIDGECARE · STUDENT PROJECT</p></div>
+    </aside>
+
+    <main class="main-content" id="dashboard">
+      <header class="topbar"><button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation">☰</button><div><span class="eyebrow">SMART INFRASTRUCTURE MANAGEMENT</span><h1>Inspection Overview</h1></div><div class="topbar-right"><span class="live-pill"><i></i> Live database</span><span class="date-today" id="today-date"></span></div></header>
+      <section class="intro"><div><h2>Good work starts with good records.</h2><p>Manage inspection records, monitor reported defects, and keep track of follow-up work.</p></div><a class="primary-button" href="#add-record">＋ Add inspection</a></section>
+
+      <section class="stats-grid" aria-label="Inspection statistics">
+        <article class="stat-card blue"><div class="stat-top"><span>Total Bridges</span><span class="stat-icon">▥</span></div><strong id="bridges">0</strong><small>Unique bridge assets</small></article>
+        <article class="stat-card teal"><div class="stat-top"><span>Inspections Recorded</span><span class="stat-icon">▤</span></div><strong id="inspections">0</strong><small>Saved inspection entries</small></article>
+        <article class="stat-card amber"><div class="stat-top"><span>Follow-up Pending</span><span class="stat-icon">◷</span></div><strong id="repairs">0</strong><small>Records needing follow-up</small></article>
+        <article class="stat-card violet"><div class="stat-top"><span>Reported Defects</span><span class="stat-icon">⚑</span></div><strong id="defects">0</strong><small>Records mentioning a defect</small></article>
+      </section>
+
+      <section class="content-grid" id="add-record">
+        <section class="panel form-panel">
+          <div class="panel-heading"><div><span class="section-kicker">RECORD MANAGEMENT</span><h2 id="form-heading">Add New Inspection</h2></div><span class="heading-icon">＋</span></div>
+          <p class="muted">Enter the details below. Fields marked * are required.</p>
+          <form id="inspection-form">
+            <label class="field"><span>Bridge / Asset Name <b>*</b></span><input id="bridge-name" type="text" maxlength="160" placeholder="e.g. River Bridge A" required></label>
+            <div class="form-row">
+              <label class="field"><span>Inspection Date <b>*</b></span><input id="inspection-date" type="date" required></label>
+              <label class="field"><span>Priority <b>*</b></span><select id="record-priority" required><option value="Low">Low</option><option value="Medium" selected>Medium</option><option value="High">High</option></select></label>
+            </div>
+            <label class="field"><span>Record Status <b>*</b></span><select id="record-status" required><option value="In Progress">In Progress</option><option value="Reviewed">Reviewed</option><option value="Pending">Follow-up Pending</option></select></label>
+            <label class="field"><span>Inspection Observations <b>*</b></span><textarea id="observations" rows="4" maxlength="5000" placeholder="Write the recorded observations..." required></textarea><small class="field-hint">Maximum 5,000 characters.</small></label>
+            <div class="form-actions"><button class="primary-button full-button" id="submit-button" type="submit">Save inspection</button><button class="secondary-button" id="cancel-button" type="button" hidden>Cancel edit</button></div>
+            <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <section class="panel activity-panel" id="reports">
+          <div class="panel-heading"><div><span class="section-kicker">AT A GLANCE</span><h2>Record Summary</h2></div><span class="heading-icon">▥</span></div>
+          <div class="summary-row"><span class="summary-mark reviewed-mark">✓</span><span><b>Reviewed</b><small>Completed review records</small></span><strong id="reviewed-count">0</strong></div>
+          <div class="summary-row" id="follow-up"><span class="summary-mark pending-mark">◷</span><span><b>Follow-up Pending</b><small>Requires further attention</small></span><strong id="pending-count">0</strong></div>
+          <div class="summary-row"><span class="summary-mark progress-mark">…</span><span><b>In Progress</b><small>Work currently underway</small></span><strong id="progress-count">0</strong></div>
+          <div class="summary-note"><b>Keep records up to date</b><p>Use Edit to correct a saved entry. Changes are shared with everyone using this website.</p></div>
+          <div class="disclaimer">BridgeCare is an educational record-management prototype. It does not assess structural safety or replace a qualified bridge inspection.</div>
+        </section>
+      </section>
+
+      <section class="panel records-panel" id="records">
+        <div class="records-heading"><div><span class="section-kicker">DATABASE</span><h2>Recent Inspection Records</h2><p class="muted">All saved entries, newest first.</p></div><div class="record-tools"><label class="search-box"><span>⌕</span><input id="search-input" type="search" placeholder="Search records..." aria-label="Search records"></label><select id="status-filter" aria-label="Filter by status"><option value="All">All statuses</option><option value="Reviewed">Reviewed</option><option value="Pending">Follow-up Pending</option><option value="In Progress">In Progress</option></select></div></div>
+        <div id="record-list" class="records-list"><div class="loading-state">Loading inspection records…</div></div>
+      </section>
+      <footer>© <span id="year"></span> BridgeCare · Student Project · Educational Prototype Only</footer>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

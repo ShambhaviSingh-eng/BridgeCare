@@ -1,0 +1,9 @@
+{
+  "name": "BridgeCare Inspection Management",
+  "short_name": "BridgeCare",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f5f7fa",
+  "theme_color": "#101d2d",
+  "icons": []
+}
