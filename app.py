@@ -50,9 +50,10 @@ class Inspection(db.Model):
 
 
 def init_db():
-    # For local SQLite only. The hosted Neon schema is managed separately.
-    if "sqlite" in db.engine.url.drivername:
-        with app.app_context():
+    # Access Flask-SQLAlchemy only inside the application context.
+    with app.app_context():
+        # For local SQLite only. The hosted Neon schema is managed separately.
+        if "sqlite" in db.engine.url.drivername:
             db.create_all()
             columns = {row[1] for row in db.session.execute(text("PRAGMA table_info(inspections)")).all()}
             if "priority" not in columns:
